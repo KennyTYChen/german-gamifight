@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>B1 Wortschatz</title><link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>German B1 Gamifight!</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="claude:search" content="A gamified vocabulary trainer for German B1 words with English and Traditional Chinese meanings and an example sentence for every word. Learners work through lessons with a Leitner flashcard box and spaced repetition, see noun genders and plurals and full verb conjugation tables, and earn XP, streaks and badges. Includes der/die/das speed game, memory matching, plural, verb-form and gap-fill drills, and a searchable word list. Styled like German squared school paper and index cards.">
+<meta name="claude:search" content="German B1 Gamifight! is a gamified vocabulary trainer for German B1 words with English and Traditional Chinese meanings and an example sentence for every word. Learners work through lessons with a Leitner flashcard box and spaced repetition, see noun genders and plurals and full verb conjugation tables, and earn XP, streaks and badges. Includes der/die/das speed game, memory matching, plural, verb-form and gap-fill drills, and a searchable word list. Styled like German squared school paper and index cards.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
 <style>:root{
@@ -47,8 +48,17 @@ claude-header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;di
   padding:10px 16px;background:var(--paper);border-bottom:2px solid var(--ink);
   --claude-color:var(--ink);--claude-background:transparent;--claude-font-family:var(--font)}
 .gear{flex:none;width:38px;height:38px;border:2px solid var(--ink);border-radius:50%;background:var(--card);display:grid;place-items:center;padding:0}.gear svg{width:20px;height:20px}
-.brand{font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:.01em;margin-right:auto;white-space:nowrap;background:none;border:0;padding:0}
-.brand b{background:var(--marker);color:var(--marker-ink);padding:0 4px}
+.brand{font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:.01em;margin-right:auto;white-space:nowrap;background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:flex-start;line-height:1;text-align:left}
+.br-de{font-family:var(--font);font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 0 2px 1px}
+.br-main{display:flex;align-items:center;gap:4px}
+.fire{background:linear-gradient(90deg,#FFC531,#FF7A1A 55%,#E8322B);color:#1A1208;padding:0 5px;border-radius:2px}
+.flame{display:inline-block;transform-origin:50% 100%;animation:flick 1.3s ease-in-out infinite alternate;flex:none}
+.flame.sm{width:15px;height:20px}
+.flame.lg{width:34px;height:46px;margin-left:6px;vertical-align:-4px;animation:flick 1.1s ease-in-out infinite alternate,sprise .45s ease-out 1.9s both}
+@keyframes flick{0%{transform:scale(1,1) rotate(-3deg)}50%{transform:scale(1.06,.94) rotate(2deg)}100%{transform:scale(.95,1.07) rotate(-1deg)}}
+.embers{position:absolute;left:14px;right:14px;bottom:60px;height:170px;pointer-events:none;z-index:6}
+.embers i{position:absolute;bottom:0;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle,#FFE27A 0,#FF7A1A 55%,rgba(232,50,43,0) 72%);opacity:0;animation:ember 1.5s ease-out infinite}
+@keyframes ember{0%{opacity:0;transform:translate(0,0) scale(1)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-160px) scale(.3)}}
 .stats{display:flex;align-items:center;gap:14px;font-family:var(--display);font-weight:600;font-size:18px}
 .lvl{display:flex;align-items:center;gap:6px}
 .lvl .n{display:grid;place-items:center;width:28px;height:28px;border:2px solid var(--ink);border-radius:50%;font-size:15px}
@@ -245,6 +255,36 @@ mark{background:var(--marker);color:var(--marker-ink);padding:0 2px;border-radiu
 @keyframes tin{from{opacity:0;transform:translate(-50%,-10px)}}
 .empty{background:var(--card);border:2px dashed var(--line);border-radius:4px;padding:22px;text-align:center;color:var(--muted)}
 .sync{font-size:14px;color:var(--muted);margin-top:10px}
+.authwrap{max-width:440px;margin:0 auto}
+.voiceset{flex-direction:column;align-items:stretch}
+.vrow{display:flex;gap:8px}.vrow select{flex:1;min-width:0;padding:9px 10px;font-size:15px}
+.vhelp summary{cursor:pointer;color:var(--blue);font-weight:600;font-size:15px}
+.vhelp p{font-size:14px;color:var(--muted);margin:8px 0 0;line-height:1.45}.vhelp b{color:var(--ink)}
+.hero{text-align:center;margin:8px 0 18px}
+.hero h1{margin-top:12px}
+.heroicon{width:72px;height:72px;margin:0 auto;border-radius:16px;background:#2340B5;color:#fff;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:34px;box-shadow:inset 0 -12px 0 -6px #FF7A1A}
+.authlinks{text-align:center;margin:12px 0 0;min-height:1em}
+.skip{text-align:center;margin-top:18px}.skip small{display:block;color:var(--muted);margin-top:4px}
+#splash{position:fixed;inset:0;z-index:100;background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;cursor:pointer;transition:opacity .45s}
+#splash.out{opacity:0;pointer-events:none}
+.sp-stage{position:relative;width:240px;height:228px}
+.sp-box{position:absolute;left:0;right:0;bottom:0;height:74px;background:var(--card);border:3px solid var(--ink);border-radius:2px 2px 8px 8px;z-index:5;display:grid;place-items:center}
+.sp-box span{font-family:var(--display);font-weight:700;font-size:20px;background:var(--marker);color:var(--marker-ink);padding:0 8px;border:2px solid var(--ink)}
+.sp-card{position:absolute;left:50%;width:176px;margin-left:-88px;height:96px;background:var(--card);border:2px solid var(--ink);border-radius:4px;font-family:var(--display);font-weight:700;font-size:20px;line-height:1;display:flex;justify-content:center;padding-top:6px;box-shadow:0 2px 0 var(--ink)}
+.sp-card.c1{bottom:110px;border-top:7px solid var(--der);--r0:-16deg;--r:-3deg;animation:spdrop .6s cubic-bezier(.3,.7,.35,1) .15s both;z-index:1}
+.sp-card.c2{bottom:74px;border-top:7px solid var(--die);--r0:12deg;--r:2deg;animation:spdrop .6s cubic-bezier(.3,.7,.35,1) .45s both;z-index:2}
+.sp-card.c3{bottom:38px;border-top:7px solid var(--das);--r0:-8deg;--r:-1deg;animation:spdrop .6s cubic-bezier(.3,.7,.35,1) .75s both;z-index:3}
+@keyframes spdrop{0%{transform:translateY(-300px) rotate(var(--r0));opacity:0}55%{opacity:1}80%{transform:translateY(8px) rotate(var(--r))}100%{transform:translateY(0) rotate(var(--r))}}
+.sp-title{font-family:var(--display);font-weight:700;font-size:44px;line-height:1;text-align:center;animation:sprise .45s ease-out 1.15s both}
+.sp-de{display:block;font-family:var(--font);font-size:14px;font-weight:600;letter-spacing:.35em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.sp-title b{padding:0 6px;color:var(--ink);background:linear-gradient(90deg,#FFC531,#FF7A1A 55%,#E8322B) no-repeat 0 100%/0% 62%;animation:spsweep .5s ease-out 1.5s forwards,glow 1.1s ease-in-out 2.1s infinite alternate}
+@keyframes glow{from{text-shadow:0 0 0 rgba(255,122,26,0)}to{text-shadow:0 0 14px rgba(255,122,26,.55)}}
+.sp-sub{color:var(--muted);animation:sprise .45s ease-out 1.7s both}
+@keyframes sprise{from{opacity:0;transform:translateY(12px)}}
+@keyframes spsweep{to{background-size:100% 62%;color:#1A1208}}
+@media (prefers-reduced-motion:reduce){.sp-title b{background-size:100% 62%;color:#1A1208}.embers{display:none}}
+.streak,.goal{white-space:nowrap}
+@media (max-width:420px){.br-main{font-size:18px}.stats{gap:8px;font-size:16px}.lvl .n{width:24px;height:24px;font-size:13px}.gear{width:34px;height:34px}claude-header.top{gap:8px;padding:8px 12px}}
 .fl{display:block;font-weight:600;margin-top:12px}.fl small{color:var(--muted);font-weight:400}.fl input{margin-top:4px}
 .amsg{min-height:1.4em;color:var(--muted);margin:12px 0}
 .linkbtn{background:none;border:0;padding:0;color:var(--blue);text-decoration:underline;font-size:inherit}
@@ -258,7 +298,8 @@ nav.tabs button{min-width:0}
 </style>
 </head>
 <body>
-<claude-header class="top"><button class="brand" id="brand" aria-label="Home">B1 <b>Wortschatz</b></button><div class="stats" id="stats"></div><button class="gear" id="gear" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></claude-header>
+<div id="splash" title="Tap to skip"><div class="sp-stage" aria-hidden="true"><div class="sp-card c1"><span class="art m">der</span>&nbsp;Erfolg</div><div class="sp-card c2"><span class="art f">die</span>&nbsp;Zukunft</div><div class="sp-card c3"><span class="art n">das</span>&nbsp;Ziel</div><div class="sp-box"><span>B1</span></div><div class="embers"><i style="left:12%;--dx:-14px;animation-delay:1.05s"></i><i style="left:26%;--dx:8px;animation-delay:1.35s"></i><i style="left:40%;--dx:-6px;animation-delay:1.15s"></i><i style="left:52%;--dx:12px;animation-delay:1.55s"></i><i style="left:64%;--dx:-10px;animation-delay:1.25s"></i><i style="left:78%;--dx:6px;animation-delay:1.45s"></i><i style="left:88%;--dx:-8px;animation-delay:1.7s"></i><i style="left:33%;--dx:14px;animation-delay:1.85s"></i></div></div><div class="sp-title"><span class="sp-de">German</span>B1 <b>Gamifight!</b><svg class="flame lg" viewBox="0 0 24 32" aria-hidden="true"><defs><linearGradient id="fg2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#E8322B"/><stop offset=".55" stop-color="#FF7A1A"/><stop offset="1" stop-color="#FFC531"/></linearGradient></defs><path d="M12 1c1 6 8 9 8 18a8 8 0 0 1-16 0c0-5 3-7 4-11 1 3 2 4 3 4 0-4 0-7 1-11z" fill="url(#fg2)"/><path d="M12 16c.5 3 4 4.5 4 8.5a4 4 0 0 1-8 0c0-2.5 1.5-3.5 2-5.5.6 1.4 1.2 2 1.6 2 0-2 0-3 .4-5z" fill="#FFE27A"/></svg></div><div class="sp-sub">920 Wörter · spielend lernen</div></div>
+<claude-header class="top"><button class="brand" id="brand" aria-label="Home"><span class="br-de">German</span><span class="br-main">B1 <b class="fire">Gamifight!</b><svg class="flame sm" viewBox="0 0 24 32" aria-hidden="true"><defs><linearGradient id="fg1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#E8322B"/><stop offset=".55" stop-color="#FF7A1A"/><stop offset="1" stop-color="#FFC531"/></linearGradient></defs><path d="M12 1c1 6 8 9 8 18a8 8 0 0 1-16 0c0-5 3-7 4-11 1 3 2 4 3 4 0-4 0-7 1-11z" fill="url(#fg1)"/><path d="M12 16c.5 3 4 4.5 4 8.5a4 4 0 0 1-8 0c0-2.5 1.5-3.5 2-5.5.6 1.4 1.2 2 1.6 2 0-2 0-3 .4-5z" fill="#FFE27A"/></svg></span></button><div class="stats" id="stats"></div><button class="gear" id="gear" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></claude-header>
 <main id="app"></main>
 <nav class="tabs" id="tabs" aria-label="Sections"></nav>
 <script type="text/plain" id="words">
@@ -2200,7 +2241,7 @@ function typeLabel(w){if(w.t==='n')return w.g==='pl'?'noun, plural only'+Z(' · 
 
 // ---------- state ----------
 const KEY='b1-wortschatz-v1';
-function fresh(){return{v:1,updated:0,xp:0,streak:0,lastDay:-1,day:-1,dayXp:0,goal:50,lang:'both',autoSpeak:true,words:{},badges:{},best:{blitz:0,match:0},stats:{answered:0,correct:0,lessons:0,perfect:0}}}
+function fresh(){return{v:1,updated:0,xp:0,streak:0,lastDay:-1,day:-1,dayXp:0,goal:50,lang:'both',autoSpeak:true,voice:'',rate:0.95,words:{},badges:{},best:{blitz:0,match:0},stats:{answered:0,correct:0,lessons:0,perfect:0}}}
 let S=fresh();
 try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(fresh(),JSON.parse(raw))}catch(e){}
 let db=null,docRef=null,remoteReady=false,writing=false,pending=false,timer=null,syncNote='Saved in this browser.';
@@ -2274,9 +2315,26 @@ function nextToast(){const h=toastQ.shift();if(!h){toastOn=false;return}toastOn=
 
 // ---------- speech ----------
 let deVoice=null;
-function loadVoice(){if(!('speechSynthesis' in window))return;const v=speechSynthesis.getVoices();deVoice=v.find(x=>/^de(-|_)DE/i.test(x.lang))||v.find(x=>/^de/i.test(x.lang))||null}
+const NOVELTY=/\b(eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|albert|bad news|good news|bahh|bells|boing|bubbles|cellos|jester|organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|ralph|kathy|bruce|agnes|princess|hysterical|deranged|pipe)\b/i;
+function voiceScore(v){const n=(v.name+' '+v.voiceURI).toLowerCase();let s;if(/^de[-_]de/i.test(v.lang))s=20;else if(/^de/i.test(v.lang))s=12;else return -1;
+  if(/natural|neural/.test(n))s+=70;if(/premium/.test(n))s+=60;if(/enhanced|erweitert|verbessert/.test(n))s+=45;if(/online/.test(n))s+=25;if(/google/.test(n))s+=40;if(/siri/.test(n))s+=30;
+  if(/anna|petra|helena|markus|yannick|katja|conrad|seraphina|florian|amala|killian|vicki|martin/.test(n))s+=5;if(NOVELTY.test(n))s-=100;return s}
+let deVoices=[];
+function loadVoice(){if(!('speechSynthesis' in window))return;deVoices=speechSynthesis.getVoices().filter(v=>voiceScore(v)>0).sort((a,b)=>voiceScore(b)-voiceScore(a));
+  deVoice=(S.voice&&deVoices.find(v=>v.voiceURI===S.voice))||deVoices[0]||null}
+function voiceOptions(){return deVoices.map((v,i)=>{const sc=voiceScore(v);const tag=sc>=80?' ★★ natural':sc>=55?' ★ good':sc<20?' (robotic)':'';return `<option value="${esc(v.voiceURI)}" ${deVoice&&v.voiceURI===deVoice.voiceURI?'selected':''}>${esc(v.name.replace(/\s*\((Deutsch|German)[^)]*\)/i,''))}${tag}${i===0&&!S.voice?' · auto':''}</option>`}).join('')}
+function voiceHelp(){const ua=navigator.userAgent;const ios=/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1),mac=/Mac/.test(ua)&&!ios,win=/Windows/.test(ua),and=/Android/.test(ua);
+  const tips={mac:`<p><b>Mac:</b> System Settings → Accessibility → Spoken Content → System voice → <i>Manage Voices…</i> → German → download <b>Anna (Premium)</b> or <b>Helena (Premium)</b>. Restart the browser and pick it above (Safari shows these voices). In Chrome, choose <b>Google Deutsch</b>.</p>`,
+   ios:`<p><b>iPhone / iPad:</b> Settings → Accessibility → Spoken Content → Voices → German → download <b>Anna (Enhanced)</b> or a <b>Premium</b> voice. Then close and reopen this page and pick it above.</p>`,
+   win:`<p><b>Windows:</b> open this app in <b>Microsoft Edge</b>. It has very natural voices such as <b>Katja Online (Natural)</b> or <b>Seraphina</b>. In Chrome, choose <b>Google Deutsch</b>.</p>`,
+   and:`<p><b>Android:</b> Settings → System → Languages → Text-to-speech output → Google → install the German voice (high quality). Then reopen this page.</p>`};
+  const first=mac?'mac':ios?'ios':win?'win':and?'and':'';return (first?tips[first]:'')+Object.keys(tips).filter(k=>k!==first).map(k=>tips[k]).join('')}
+function voiceBlock(){if(!canSpeak())return '';return `<div class="setting voiceset"><span class="lab">German voice<small>${deVoices.length?'Pick the one that sounds most natural to you.':'No German voice found on this device yet — see the tips below.'}</small></span>
+  ${deVoices.length?`<div class="vrow"><select id="vsel" class="search" aria-label="German voice">${voiceOptions()}</select><button class="btn" id="vtest">▶ Test</button></div>`:''}
+  <div class="seg" role="group" aria-label="Speaking speed">${[[0.75,'Slow'],[0.95,'Normal'],[1.1,'Fast']].map(([r,l])=>`<button data-rate="${r}" aria-pressed="${(S.rate||0.95)===r}">${l}</button>`).join('')}</div>
+  <details class="vhelp"><summary>Sounds robotic? Get a better voice</summary>${voiceHelp()}</details></div>`}
 if('speechSynthesis' in window){loadVoice();speechSynthesis.onvoiceschanged=loadVoice}
-function speak(text){if(!('speechSynthesis' in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='de-DE';if(deVoice)u.voice=deVoice;u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function speak(text){if(!('speechSynthesis' in window))return;try{if(!deVoices.length)loadVoice();speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=deVoice?deVoice.lang:'de-DE';if(deVoice)u.voice=deVoice;u.rate=S.rate||0.95;u.pitch=1;speechSynthesis.speak(u)}catch(e){}}
 const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
 const canSpeak=()=>'speechSynthesis' in window;
 
@@ -2481,6 +2539,7 @@ function openSettings(){if(document.querySelector('.sheet.settings-sheet'))retur
    <div class="setting"><span class="lab">Explanations<small>“English” turns Chinese off everywhere. Switch back to “Both” any time to see it again.</small></span><div class="seg" role="group" aria-label="Explanation language">${[['en','English'],['zh','中文'],['both','Both']].map(([k,l])=>`<button data-lang="${k}" aria-pressed="${S.lang===k}">${l}</button>`).join('')}</div></div>
    <div class="setting"><span class="lab">Daily goal<small>XP per day to keep your streak glowing</small></span><div class="seg" role="group" aria-label="Daily goal">${[30,50,100,200].map(g=>`<button data-goal="${g}" aria-pressed="${S.goal===g}">${g}</button>`).join('')}</div></div>
    <div class="setting"><label for="as">Read words aloud automatically<small>${canSpeak()?'Uses your device’s German voice':'Not supported in this browser'}</small></label><input type="checkbox" id="as" ${S.autoSpeak?'checked':''} ${canSpeak()?'':'disabled'} style="width:22px;height:22px"></div>
+   ${voiceBlock()}
    <div class="setting"><span class="lab">Reset progress<small>Clears boxes, XP, streak and badges</small></span><button class="btn" id="reset">Reset</button></div>
   </div>${confirmReset?`<div class="confirm"><p style="margin:0 0 10px;font-weight:600">Erase all progress? This can’t be undone.</p><div class="row"><button class="btn" id="rno">Keep my progress</button><button class="btn primary" id="ryes" style="background:var(--bad)">Erase everything</button></div></div>`:''}
   <p class="sync">${esc(syncNote)}</p></div>`;
@@ -2488,15 +2547,19 @@ function openSettings(){if(document.querySelector('.sheet.settings-sheet'))retur
     sh.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{S.lang=b.dataset.lang;save();render();draw()});
     sh.querySelectorAll('[data-goal]').forEach(b=>b.onclick=()=>{S.goal=+b.dataset.goal;save();render();draw()});
     sh.querySelector('#as').onchange=e=>{S.autoSpeak=e.target.checked;save()};
+    const SAMPLE='Guten Tag! Ich freue mich, dich kennenzulernen.';
+    const vs=sh.querySelector('#vsel');if(vs)vs.onchange=()=>{S.voice=vs.value;loadVoice();save();speak(SAMPLE)};
+    const vt=sh.querySelector('#vtest');if(vt)vt.onclick=()=>speak(SAMPLE);
+    sh.querySelectorAll('[data-rate]').forEach(b=>b.onclick=()=>{S.rate=+b.dataset.rate;save();draw();speak(SAMPLE)});
     sh.querySelector('#reset').onclick=()=>{confirmReset=true;draw()};
-    if(confirmReset){sh.querySelector('#rno').onclick=()=>{confirmReset=false;draw()};sh.querySelector('#ryes').onclick=()=>{const keep={lang:S.lang,goal:S.goal,autoSpeak:S.autoSpeak,owner:S.owner};S=Object.assign(fresh(),keep);confirmReset=false;save();toast('Progress erased.');render();draw()}}};
+    if(confirmReset){sh.querySelector('#rno').onclick=()=>{confirmReset=false;draw()};sh.querySelector('#ryes').onclick=()=>{const keep={lang:S.lang,goal:S.goal,autoSpeak:S.autoSpeak,owner:S.owner,voice:S.voice,rate:S.rate};S=Object.assign(fresh(),keep);confirmReset=false;save();toast('Progress erased.');render();draw()}}};
   draw();sh.onclick=e=>{if(e.target===sh)close()};document.body.appendChild(sh);sh.querySelector('.close').focus()}
 
 // ======================================================================
 //  LEADERBOARD SETUP (Supabase) — paste your two values between the quotes
 //  url: Project URL        key: anon / publishable key (never the service_role key)
 // ======================================================================
-const CLOUD={url:'https://ecwkorwkpuxaitjwtooi.supabase.co',key:'sb_publishable_27tOz616K7DtrAaQqbdT5g_1KcVd-Pa'};
+const CLOUD={url:'',key:''};
 const cloudOn=()=>!!(CLOUD.url&&CLOUD.key);
 let sb=null,sbUser=null,cloudState=cloudOn()?'loading':'off',cloudMsg='',ranks={sort:'week',rows:null,err:''},pushT=null,pushing=false,pushAgain=false,authMode='in';
 const curWeek=()=>Math.floor((today()+3)/7);
@@ -2505,11 +2568,14 @@ function loadScript(src){return new Promise((res,rej)=>{const t=document.createE
 async function cloudInit(){if(!cloudOn())return;
   try{await loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js');
     sb=window.supabase.createClient(CLOUD.url,CLOUD.key);
-    const {data}=await sb.auth.getSession();sbUser=data.session?data.session.user:null;cloudState=sbUser?'in':'out';
+    const {data}=await sb.auth.getSession();sbUser=data.session?data.session.user:null;cloudState=sbUser?'in':'out';if(sbUser&&view.name==='welcome')view={name:'path'};
     if(sbUser)await cloudPull();
-    sb.auth.onAuthStateChange((ev,session)=>{const u=session?session.user:null;const changed=(u&&u.id)!==(sbUser&&sbUser.id);sbUser=u;cloudState=u?'in':'out';if(changed){ranks.rows=null;if(u)cloudPull().then(()=>{if(view.name==='ranks')render()});else if(view.name==='ranks')render()}});
+    sb.auth.onAuthStateChange((ev,session)=>{const u=session?session.user:null;const changed=(u&&u.id)!==(sbUser&&sbUser.id);sbUser=u;cloudState=u?'in':'out';
+      if(ev==='PASSWORD_RECOVERY'){view={name:'newpw'};render();return}
+      if(u&&view.name==='welcome'){view={name:'path'};render()}
+      if(changed){ranks.rows=null;if(u)cloudPull().then(()=>{if(view.name==='ranks')render()});else if(view.name==='ranks')render()}});
   }catch(e){cloudState='error'}
-  if(view.name==='ranks')render()}
+  if(['ranks','welcome'].includes(view.name))render()}
 async function cloudPull(){if(!sb||!sbUser)return;
   try{const {data,error}=await sb.from('progress').select('data').eq('id',sbUser.id).maybeSingle();if(error)throw error;
     const remote=data&&data.data;
@@ -2530,29 +2596,44 @@ window.addEventListener('offline',()=>{if(view.name==='ranks')render()});
 async function loadRanks(){if(!sb)return;ranks.err='';
   const {data,error}=await sb.from('players').select('id,name,xp,level,streak,learned,week_xp,week').order('xp',{ascending:false}).limit(500);
   if(error){ranks.err='Couldn’t load the leaderboard.';ranks.rows=[]}else ranks.rows=data;if(view.name==='ranks')drawRanks()}
+
+let skipGate=false;
+function authForm(main,head,foot){const up=authMode==='up',fp=authMode==='forgot';
+  main.innerHTML=`<div class="authwrap">${head}<div class="settings auth" style="padding:16px">
+    ${fp?`<p style="margin:0;font-weight:600">Reset your password</p><p class="sub">Enter your email and we’ll send you a link to set a new password.</p>`:`<div class="seg" role="group" aria-label="Account"><button data-am="in" aria-pressed="${!up}">Sign in</button><button data-am="up" aria-pressed="${up}">Create account</button></div>`}
+    ${up?`<label class="fl">Display name <small>shown on the leaderboard; a nickname is fine</small><input class="search" id="an" maxlength="24" autocomplete="nickname"></label>`:''}
+    <label class="fl">Email<input class="search" id="ae" type="email" autocomplete="email"></label>
+    ${fp?'':`<label class="fl">Password <small>at least 6 characters</small><input class="search" id="ap" type="password" autocomplete="${up?'new-password':'current-password'}"></label>`}
+    <p class="amsg" id="amsg" role="status"></p>
+    <button class="btn primary wide" id="ago">${fp?'Send reset link':up?'Create account':'Sign in'}</button>
+    <p class="authlinks">${fp?`<button class="linkbtn" data-am="in">Back to sign in</button>`:up?'':`<button class="linkbtn" data-am="forgot">Forgot password?</button>`}</p>
+  </div>${foot||''}</div>`;
+  main.querySelectorAll('[data-am]').forEach(b=>b.onclick=()=>{authMode=b.dataset.am;render()});
+  const msg=t=>{$('#amsg').textContent=t};const base=location.href.split('#')[0];
+  const go=async()=>{const e=$('#ae').value.trim(),pw=fp?'':$('#ap').value,n=up?$('#an').value.trim():'';
+    if(up&&!n)return msg('Please choose a display name.');if(!e)return msg('Please enter your email.');if(!fp&&pw.length<6)return msg('The password needs at least 6 characters.');
+    $('#ago').disabled=true;msg(fp?'Sending…':up?'Creating account…':'Signing in…');
+    try{if(fp){const {error}=await sb.auth.resetPasswordForEmail(e,{redirectTo:base});if(error)throw error;msg('Check your inbox for the reset link.');$('#ago').disabled=false;return}
+      if(up){const {data,error}=await sb.auth.signUp({email:e,password:pw,options:{data:{name:n},emailRedirectTo:base}});if(error)throw error;
+        if(!data.session){authMode='in';render();$('#amsg').textContent='Almost done! Open the confirmation email we sent you, then sign in here.';return}}
+      else{const {error}=await sb.auth.signInWithPassword({email:e,password:pw});if(error)throw error}
+    }catch(err){msg(err.message||'Something went wrong. Please try again.');$('#ago').disabled=false}};
+  $('#ago').onclick=go;main.querySelectorAll('.auth input').forEach(i=>i.onkeydown=ev=>{if(ev.key==='Enter')go()})}
+function goApp(){skipGate=true;view={name:'path'};render();window.scrollTo(0,0)}
+function renderWelcome(main){
+  const head=`<div class="hero"><div class="heroicon" aria-hidden="true">B1</div><h1>Willkommen!</h1><p class="sub">Sign in to continue your progress on any device and to join the leaderboard.</p></div>`;
+  const foot=`<p class="skip"><button class="linkbtn" id="skip">Continue without an account</button><small>Your progress then stays on this device only.</small></p>`;
+  if(!navigator.onLine||cloudState==='error'){main.innerHTML=`<div class="authwrap">${head}<div class="empty">${navigator.onLine?'Couldn’t reach the server right now.':'You’re offline.'} You can still practice and sign in later from the Ranks tab.</div><button class="btn primary wide" id="skip" style="margin-top:14px">Start practicing</button></div>`;$('#skip').onclick=goApp;return}
+  if(cloudState==='loading'){main.innerHTML=`<div class="authwrap">${head}<p class="sub" style="text-align:center">Connecting…</p></div>`;return}
+  authForm(main,head,foot);$('#skip').onclick=goApp}
+function renderNewPw(main){main.innerHTML=`<div class="authwrap"><div class="hero"><div class="heroicon" aria-hidden="true">B1</div><h1>New password</h1><p class="sub">Choose a new password for your account.</p></div><div class="settings" style="padding:16px"><label class="fl">New password <small>at least 6 characters</small><input class="search" id="np" type="password" autocomplete="new-password"></label><p class="amsg" id="amsg" role="status"></p><button class="btn primary wide" id="npgo">Save password</button></div></div>`;
+  $('#npgo').onclick=async()=>{const v=$('#np').value;if(v.length<6){$('#amsg').textContent='The password needs at least 6 characters.';return}$('#npgo').disabled=true;
+    const {error}=await sb.auth.updateUser({password:v});if(error){$('#amsg').textContent=error.message;$('#npgo').disabled=false}else{toast('Password updated.');view={name:'path'};render()}}}
 function renderRanks(main){
   if(!navigator.onLine){main.innerHTML=`<h1>Rangliste</h1><div class="empty" style="margin-top:16px">You’re offline. The leaderboard needs internet. Keep practicing — your scores sync when you’re back online.</div>`;return}
   if(cloudState==='loading'){main.innerHTML=`<h1>Rangliste</h1><p class="sub">Connecting…</p>`;return}
   if(cloudState==='error'){main.innerHTML=`<h1>Rangliste</h1><div class="empty" style="margin-top:16px">Couldn’t connect to the leaderboard. Check your internet connection and reload the page.</div>`;return}
-  if(cloudState==='out'){const up=authMode==='up';
-    main.innerHTML=`<h1>Rangliste</h1><p class="sub">${up?'Create an account to join the leaderboard. Your progress syncs across your devices too.':'Sign in to see everyone’s scores and sync your progress.'}</p>
-    <div class="settings auth" style="margin-top:16px;padding:16px">
-      <div class="seg" role="group" aria-label="Account"><button data-am="in" aria-pressed="${!up}">Sign in</button><button data-am="up" aria-pressed="${up}">Create account</button></div>
-      ${up?`<label class="fl">Display name <small>shown on the leaderboard; a nickname is fine</small><input class="search" id="an" maxlength="24" autocomplete="nickname"></label>`:''}
-      <label class="fl">Email<input class="search" id="ae" type="email" autocomplete="email"></label>
-      <label class="fl">Password <small>at least 6 characters</small><input class="search" id="ap" type="password" autocomplete="${up?'new-password':'current-password'}"></label>
-      <p class="amsg" id="amsg" role="status"></p>
-      <button class="btn primary wide" id="ago">${up?'Create account':'Sign in'}</button></div>`;
-    main.querySelectorAll('[data-am]').forEach(b=>b.onclick=()=>{authMode=b.dataset.am;render()});
-    const msg=t=>{$('#amsg').textContent=t};
-    $('#ago').onclick=async()=>{const e=$('#ae').value.trim(),pw=$('#ap').value,n=up?$('#an').value.trim():'';
-      if(up&&!n)return msg('Please choose a display name.');if(!e||pw.length<6)return msg('Enter your email and a password of at least 6 characters.');
-      $('#ago').disabled=true;msg(up?'Creating account…':'Signing in…');
-      try{if(up){const {data,error}=await sb.auth.signUp({email:e,password:pw,options:{data:{name:n},emailRedirectTo:location.href.split('#')[0]}});if(error)throw error;
-          if(!data.session){authMode='in';render();$('#amsg').textContent='Almost done! Open the confirmation email we sent you, then sign in here.';return}}
-        else{const {error}=await sb.auth.signInWithPassword({email:e,password:pw});if(error)throw error}
-      }catch(err){msg(err.message||'Something went wrong. Please try again.');$('#ago').disabled=false}};
-    return}
+  if(cloudState==='out'){authForm(main,`<h1>Rangliste</h1><p class="sub" style="margin-bottom:16px">Sign in to see everyone’s scores and sync your progress.</p>`,'');return}
   const name=(sbUser.user_metadata&&sbUser.user_metadata.name)||'Player';
   main.innerHTML=`<h1>Rangliste</h1><p class="sub">Signed in as <b id="myname"></b> · <button class="linkbtn" id="rename">change name</button> · <button class="linkbtn" id="signout">sign out</button></p>
   <div class="seg" role="group" aria-label="Sort by" style="margin-top:14px">${[['week','This week'],['xp','All-time XP'],['streak','Streak'],['learned','Words']].map(([k,l])=>`<button data-rs="${k}" aria-pressed="${ranks.sort===k}">${l}</button>`).join('')}</div>
@@ -2579,15 +2660,17 @@ function renderTabs(){const active=['session'].includes(view.name)?null:['blitz'
   $('#tabs').innerHTML=`<div class="inner">${TABS.map(([k,l,ic])=>`<button data-tab="${k}" ${active===k?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg>${l}${k==='review'&&dueList().length?` (${dueList().length})`:''}</button>`).join('')}</div>`;
   $('#tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(blitz&&blitz.tick)clearInterval(blitz.tick);document.querySelector('.feedback')?.remove();session=null;view={name:b.dataset.tab};render();window.scrollTo(0,0)})}
 function render(){renderHeader();renderTabs();const main=$('#app');
-  $('#tabs').hidden=['session','blitz','match'].includes(view.name);
-  ({path:renderPath,review:renderReview,games:renderGames,dict:renderDict,profile:renderProfile,ranks:renderRanks,session:renderSession,blitz:renderBlitz,match:renderMatch})[view.name](main)}
+  $('#tabs').hidden=['session','blitz','match','welcome','newpw'].includes(view.name);
+  ({path:renderPath,review:renderReview,games:renderGames,dict:renderDict,profile:renderProfile,ranks:renderRanks,welcome:renderWelcome,newpw:renderNewPw,session:renderSession,blitz:renderBlitz,match:renderMatch})[view.name](main)}
 document.addEventListener('click',e=>{const p=e.target.closest&&e.target.closest('.peek');if(p){p.classList.add('show');e.stopPropagation()}},true);
 document.addEventListener('keydown',e=>{const p=e.target.closest&&e.target.closest('.peek');if(p&&(e.key==='Enter'||e.key===' ')){e.preventDefault();p.classList.add('show')}});
 document.addEventListener('keydown',e=>{if(view.name!=='session'||document.querySelector('.sheet'))return;const fb=$('#next');
   if(fb&&e.key==='Enter'){e.preventDefault();fb.click();return}const n=parseInt(e.key,10);if(n>=1&&n<=4){const b=document.querySelector(`.opt[data-k="${n-1}"]`);if(b&&!b.disabled)b.click()}});
 $('#gear').onclick=openSettings;
 $('#brand').onclick=()=>{if(blitz&&blitz.tick)clearInterval(blitz.tick);document.querySelector('.feedback')?.remove();session=null;view={name:'path'};render()};
+if(cloudOn()&&navigator.onLine)view={name:'welcome'};
 checkBadges();render();cloudInit();
+(function(){const sp=document.getElementById('splash');if(!sp)return;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;let done=false;const end=()=>{if(done)return;done=true;sp.classList.add('out');setTimeout(()=>sp.remove(),450)};sp.onclick=end;setTimeout(end,rm?700:2500)})();
 
 </script>
 </body>
