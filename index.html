@@ -256,6 +256,12 @@ mark{background:var(--marker);color:var(--marker-ink);padding:0 2px;border-radiu
 .empty{background:var(--card);border:2px dashed var(--line);border-radius:4px;padding:22px;text-align:center;color:var(--muted)}
 .sync{font-size:14px;color:var(--muted);margin-top:10px}
 .authwrap{max-width:440px;margin:0 auto}
+.greet{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:2px solid var(--ink);border-left:8px solid #FF7A1A;border-radius:4px;padding:12px 14px;margin:0 0 20px;box-shadow:0 3px 0 var(--ink);animation:sprise .4s ease-out both}
+.greet .gw{font-size:28px;line-height:1;flex:none}
+.greet .gt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.greet b{font-family:var(--display);font-size:21px;line-height:1.1}
+.greet .gt>span{color:var(--ink);font-size:16px}
+.greet small{color:var(--muted);font-size:13px;margin-top:2px}
 .voiceset{flex-direction:column;align-items:stretch}
 .vrow{display:flex;gap:8px}.vrow select{flex:1;min-width:0;padding:9px 10px;font-size:15px}
 .vhelp summary{cursor:pointer;color:var(--blue);font-weight:600;font-size:15px}
@@ -2439,10 +2445,27 @@ function renderResult(main){const s=session;
   <div class="row" style="margin-top:20px;justify-content:center"><button class="btn" id="again">Practice again</button><button class="btn primary" id="back">Continue</button></div></div></div>`;
   $('#back').onclick=quit;$('#again').onclick=()=>{if(s.game)startDrill(s.drill);else if(s.kind==='lesson')startSession('lesson',lessonIds(s.unit),s.title);else{const d=dueList();d.length?startSession('review',pick(d.map(w=>w.id),15),'Review'):quit()}};$('#back').focus()}
 
+// ---------- greetings ----------
+const GREETS=[
+'Good to see you today!','You’re one of the greatest learners out there.','Every word you learn is a small victory.','Ready to set some German words on fire?','Your future self says: Danke!','Small steps, big progress. Let’s go!','You showed up — that’s already half the battle.','Today is a perfect day to learn something new.','Your brain is getting stronger every day.','Consistency beats talent. And you have both!',
+'Los geht’s! (Let’s go!)','You’re closer to B1 than you were yesterday.','German grammar fears you. Keep it that way.','Ten minutes today = fluency tomorrow.','You’re doing amazing. Seriously.','Der, die or das? You’ve got this.','Champions practice. Welcome back, champion.','Your streak is cheering for you.','Learning a language is a superpower. You’re building one.','One more lesson? You know you want to.',
+'Keep the fire burning! 🔥','You make learning look easy.','Every expert was once a beginner. Look at you now!','Big goals start with small words.','The best time to practice is now.','You’re writing your own success story — auf Deutsch.','Mistakes are proof that you’re trying.','Your dedication is inspiring.','Today’s effort is tomorrow’s confidence.','You’re not just learning words, you’re opening doors.',
+'Wunderbar! You’re back.','Progress, not perfection.','Your vocabulary is growing like crazy.','Germany is calling — and you’re answering.','Believe in yourself. We already do.','You’re on fire today! 🔥','A little practice every day goes a long way.','Your curiosity is your best teacher.','Ready to level up?','You’ve come so far. Keep going!',
+'Every card you master is a win.','Smart people review. Smarter people review daily.','Your hard work is paying off.','Imagine ordering in German without hesitation. You’re getting there!','Stay hungry, stay curious.','You turn effort into results.','Nothing can stop a determined learner.','Prima! Let’s make today count.','You’re building something great, word by word.','Your future conversations start here.',
+'Some people dream of fluency. You train for it.','The words are waiting for you.','You bring the energy, we bring the words.','You’re tougher than any German compound noun.','Keep calm and conjugate on.','Today you learn, tomorrow you shine.','Your brain called — it wants more German.','You’re a vocabulary warrior. ⚔️','The B1 certificate won’t know what hit it.','Practice makes progress.',
+'You’re unstoppable when you focus.','Great learners never stop. Like you.','Ein neuer Tag, eine neue Chance. (A new day, a new chance.)','Your persistence is your superpower.','One lesson at a time, you’re changing your life.','Be proud of how far you’ve come.','You’ve got the fire. Now feed it words.','Success is the sum of small efforts. Add one today!','Let’s make your streak even longer.','Every review makes a memory stronger.',
+'You’re proof that hard work works.','Fortune favors the brave — and the well-prepared.','Ready for a quick win?','Your German is getting better every single day.','The leaderboard is waiting for you.','Sehr gut! You’re back for more.','Dream big, learn daily.','You don’t need to be perfect, just persistent.','Turn on the fire, turn up the learning.','You’ve got a brilliant mind. Let’s use it.',
+'Today is another chance to be awesome.','You’re making your teachers proud.','Words are your weapons in this fight. 🔥','Keep pushing — the view from B1 is great.','You learn fast. Let’s prove it again.','Courage is speaking a new language. You have it.','Every day you practice, you get a little more fluent.','Bring it on, German!','Your best is good enough. Always.','You are the greatest! Now let’s learn.',
+'Fun fact: you’re awesome.','Learning German? Respect.','You’ve got this — Schritt für Schritt (step by step).','Make today legendary.','A strong mind is built one word at a time.','Your effort today is a gift to your future.','Hard words? No problem for you.','Let’s turn practice into progress.','Willkommen zurück! (Welcome back!)','You’re exactly where you need to be. Let’s learn.'];
+let greetIdx=Math.floor(Math.random()*GREETS.length);
+function pickGreet(){let i;do{i=Math.floor(Math.random()*GREETS.length)}while(i===greetIdx&&GREETS.length>1);return i}
+function greetHtml(){const h=new Date().getHours();const tod=h<5?'Still up':h<12?'Good morning':h<18?'Good afternoon':'Good evening';
+  const name=(typeof sbUser!=='undefined'&&sbUser&&sbUser.user_metadata&&sbUser.user_metadata.name)||'';const st=streakNow();
+  return `<button class="greet" id="greet" aria-label="Show another greeting"><span class="gw" aria-hidden="true">${h>=18||h<5?'🌙':h<12?'☀️':'👋'}</span><span class="gt"><b>${tod}${name?', <span id="gname"></span>':''}!</b><span>${esc(GREETS[greetIdx])}</span>${st>=2?`<small>🔥 ${st}-day streak — keep it burning!</small>`:''}</span></button>`}
 // ---------- views ----------
 function renderPath(main){const counts=[0,0,0,0,0,0];WORDS.forEach(w=>counts[box(w.id)]++);const mx=Math.max(...counts,1);
   const dl=dueList().length;let cur=UNITS.findIndex((_,i)=>unlocked(i)&&unitStars(i)<1);if(cur<0)cur=UNITS.findIndex((_,i)=>unitStars(i)<3);
-  main.innerHTML=`<h1>Your card box</h1><p class="sub">${WORDS.length} B1 words in ${UNITS.length} lessons. Cards move one box to the right each time you remember them on time.</p>
+  main.innerHTML=`${greetHtml()}<h1>Your card box</h1><p class="sub">${WORDS.length} B1 words in ${UNITS.length} lessons. Cards move one box to the right each time you remember them on time.</p>
   <div class="kasten"><div class="bins">${counts.map((c,i)=>`<div class="bin b${i}"><span class="tab">${c}</span><div class="stack" style="height:${Math.max(4,Math.round(c/mx*92))}px"></div></div>`).join('')}</div>
   <div class="binlabels"><span>new</span><span>1 day</span><span>2 days</span><span>4 days</span><span>8 days</span><span>mastered</span></div>
   <div class="foot"><p>${dl?`<b>${dl}</b> ${dl===1?'card is':'cards are'} due for review today.`:'Nothing due right now. Start a new lesson below.'}</p><button class="btn primary" id="rev" ${dl?'':'disabled'}>Review ${dl?Math.min(dl,15):''} cards</button></div></div>
@@ -2451,6 +2474,7 @@ function renderPath(main){const counts=[0,0,0,0,0,0];WORDS.forEach(w=>counts[box
     <span class="num">${lk?'🔒 ':''}Lektion ${i+1}</span><span class="prev">${ids.slice(0,3).map(id=>esc(BYID[id].de)).join(', ')} …</span>
     <span class="meter"><i style="width:${Math.round(unitProgress(i)*100)}%"></i></span></button>`}).join('')}</div>
   <p class="sub" style="margin-top:14px">★ every word seen · ★★ every word in box 2+ · ★★★ every word in box 4+. Earn one star to unlock the next lesson.</p>`;
+  {const gr=$('#greet');if(gr){const gn=$('#gname');if(gn)gn.textContent=sbUser.user_metadata.name;gr.onclick=()=>{greetIdx=pickGreet();render()}}}
   $('#rev').onclick=()=>{const d=dueList().sort((a,b)=>due(a.id)-due(b.id));startSession('review',shuffle(d.slice(0,15).map(w=>w.id)),'Review')};
   main.querySelectorAll('.unit').forEach(b=>b.onclick=()=>{const u=+b.dataset.u;if(!unlocked(u)){toast('Earn one star on the previous lesson to unlock this one.');return}view.unit=u;const s=lessonIds(u);startSession('lesson',s,'Lektion '+(u+1));session.unit=u})}
 function renderReview(main){const d=dueList();
@@ -2559,7 +2583,7 @@ function openSettings(){if(document.querySelector('.sheet.settings-sheet'))retur
 //  LEADERBOARD SETUP (Supabase) — paste your two values between the quotes
 //  url: Project URL        key: anon / publishable key (never the service_role key)
 // ======================================================================
-const CLOUD={url:'https://ecwkorwkpuxaitjwtooi.supabase.co',key:'sb_publishable_27tOz616K7DtrAaQqbdT5g_1KcVd-Pa'};
+const CLOUD={url:'',key:''};
 const cloudOn=()=>!!(CLOUD.url&&CLOUD.key);
 let sb=null,sbUser=null,cloudState=cloudOn()?'loading':'off',cloudMsg='',ranks={sort:'week',rows:null,err:''},pushT=null,pushing=false,pushAgain=false,authMode='in';
 const curWeek=()=>Math.floor((today()+3)/7);
@@ -2658,7 +2682,7 @@ const TABS=[['path','Learn','<path d="M4 5h16v14H4z"/><path d="M8 5v14M4 9h4"/>'
 if(cloudOn())TABS.splice(4,0,['ranks','Ranks','<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/>']);
 function renderTabs(){const active=['session'].includes(view.name)?null:['blitz','match'].includes(view.name)?'games':view.name;
   $('#tabs').innerHTML=`<div class="inner">${TABS.map(([k,l,ic])=>`<button data-tab="${k}" ${active===k?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg>${l}${k==='review'&&dueList().length?` (${dueList().length})`:''}</button>`).join('')}</div>`;
-  $('#tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(blitz&&blitz.tick)clearInterval(blitz.tick);document.querySelector('.feedback')?.remove();session=null;view={name:b.dataset.tab};render();window.scrollTo(0,0)})}
+  $('#tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(blitz&&blitz.tick)clearInterval(blitz.tick);document.querySelector('.feedback')?.remove();session=null;if(b.dataset.tab==='path')greetIdx=pickGreet();view={name:b.dataset.tab};render();window.scrollTo(0,0)})}
 function render(){renderHeader();renderTabs();const main=$('#app');
   $('#tabs').hidden=['session','blitz','match','welcome','newpw'].includes(view.name);
   ({path:renderPath,review:renderReview,games:renderGames,dict:renderDict,profile:renderProfile,ranks:renderRanks,welcome:renderWelcome,newpw:renderNewPw,session:renderSession,blitz:renderBlitz,match:renderMatch})[view.name](main)}
