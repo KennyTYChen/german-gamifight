@@ -31048,7 +31048,7 @@ function openSettings(){if(document.querySelector('.sheet.settings-sheet'))retur
 //  LEADERBOARD SETUP (Supabase) — paste your two values between the quotes
 //  url: Project URL        key: anon / publishable key (never the service_role key)
 // ======================================================================
-const CLOUD={url:'',key:''};
+const CLOUD={url:'https://ecwkorwkpuxaitjwtooi.supabase.co',key:'sb_publishable_27tOz616K7DtrAaQqbdT5g_1KcVd-Pa'};
 const cloudOn=()=>!!(CLOUD.url&&CLOUD.key);
 let sb=null,sbUser=null,cloudState=cloudOn()?'loading':'off',cloudMsg='',ranks={sort:'week',rows:null,err:''},pushT=null,pushing=false,pushAgain=false,authMode='in';
 const curWeek=()=>Math.floor((today()+3)/7);
