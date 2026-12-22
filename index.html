@@ -816,7 +816,7 @@ nav.tabs button:active .tico{transform:translateY(2px);box-shadow:none}
 @media (hover:hover) and (pointer:fine){nav.tabs button:not([aria-current="page"]):hover .tico{background:color-mix(in srgb,var(--ink) 7%,transparent)}}
 .tbadge{border:2px solid var(--card);box-shadow:0 2px 0 var(--ink);font-family:var(--display);font-weight:700;top:-9px;left:calc(100% - 14px)}
 @media (prefers-reduced-motion:reduce){.xpbar i{animation:none}}
-.tbadge{left:calc(50% + 4px)!important;top:-6px!important}
+.tbadge{left:calc(50% + 3px)!important;top:-2px!important;min-width:18px;height:18px;line-height:14px;font-size:11.5px}
 </style>
 </head>
 <body>
@@ -41220,7 +41220,7 @@ async function cloudPull(){if(!sb||!sbUser)return;
   try{const {data,error}=await sb.from('progress').select('data').eq('id',sbUser.id).maybeSingle();if(error)throw error;
     const remote=data&&data.data;
     if(S.owner&&S.owner!==sbUser.id){S=remote?Object.assign(fresh(),remote):fresh()}
-    else if(remote&&(remote.updated||0)>(S.updated||0)){S=Object.assign(fresh(),remote)}
+    else if(remote&&((remote.updated||0)>(S.updated||0)||(!S.owner&&(remote.xp||0)>(S.xp||0)))){S=Object.assign(fresh(),remote)}
     S.owner=sbUser.id;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
     if(view.name!=='session')render();cloudPush()}catch(e){cloudMsg='Couldn’t load your saved progress. It will retry later.'}}
 function schedulePush(){if(!sb||!sbUser)return;clearTimeout(pushT);pushT=setTimeout(cloudPush,3000)}
