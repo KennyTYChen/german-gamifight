@@ -864,6 +864,45 @@ body.musiclobby .musictog{display:grid!important;place-items:center}
 @keyframes mnote{0%,100%{transform:rotate(-6deg) translateY(0)}50%{transform:rotate(6deg) translateY(-1px)}}
 @media (prefers-reduced-motion:reduce){.musictog svg{animation:none!important}}
 @media (max-width:400px){body.musiclobby #stats .streak{display:none}}
+
+/* ===== compact arcade cards ===== */
+.arc-grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))!important}
+.arc{min-height:0!important}
+.arc p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-width:600px){
+ .arc-hero h1{font-size:30px;margin-bottom:2px}
+ .arc-hero .sub{font-size:13px;line-height:1.35;margin:0}
+ .arc-trophy{padding:5px 9px;border-radius:12px;margin-top:2px}.arc-trophy span{font-size:18px}.arc-trophy b{font-size:13px}
+ .arc-filter{margin:10px 0 2px;gap:6px}.arc-f{padding:5px 11px;font-size:13px;box-shadow:0 2px 0 var(--ink)}
+ .arc-grid{grid-template-columns:1fr 1fr!important;gap:10px!important;margin-top:8px}
+ .arc{padding:9px 9px 8px;gap:3px;border-radius:13px;box-shadow:0 3px 0 var(--ink),0 8px 16px -10px color-mix(in srgb,var(--c2) 70%,transparent)}
+ .arc-cat{font-size:9.5px;padding:1px 6px;letter-spacing:.08em}
+ .arc-best{font-size:10.5px;padding:1px 6px}
+ .arc-ic{width:34px;height:34px;font-size:18px;margin:2px 0 0;border-width:1.5px;box-shadow:0 2px 0 var(--ink)}
+ .arc h3{font-size:16px;line-height:1.1}
+ .arc p{font-size:11.5px;line-height:1.3}
+ .arc p .tl2{display:none}
+ .arc-foot{padding-top:3px;gap:4px;flex-wrap:nowrap}
+ .arc-meta{font-size:10px;padding:2px 6px;white-space:nowrap}
+ .arc-meta+.arc-meta{display:none}
+ .arc-play{font-size:0;width:28px;height:28px;padding:0;border-radius:50%;display:grid;place-items:center;flex:none}
+ .arc-play::before{content:"▶";font-size:11px;color:#fff;margin-left:2px}
+}
+@media (max-width:350px){.arc h3{font-size:14.5px}.arc p{font-size:11px}.arc-ic{width:30px;height:30px;font-size:16px}}
+
+/* icon beside the title */
+.arc{display:grid!important;grid-template-columns:auto 1fr;grid-template-areas:"top top" "ic h3" "p p" "foot foot";column-gap:9px;align-items:center}
+.arc-top{grid-area:top}.arc-ic{grid-area:ic;margin:4px 0 2px!important}.arc h3{grid-area:h3}.arc p{grid-area:p}.arc-foot{grid-area:foot}
+.arc-ic{width:46px;height:46px;font-size:24px}
+@media (max-width:600px){.arc{column-gap:7px}.arc-ic{width:32px;height:32px;font-size:17px}.arc h3{font-size:15px}}
+@media (max-width:350px){.arc-ic{width:28px;height:28px;font-size:15px}.arc h3{font-size:13.5px}}
+.arc-best,.arc-cat{white-space:nowrap}.arc-top{flex-wrap:nowrap;min-width:0}
+@media (max-width:350px){.arc-cat{font-size:8.5px;padding:1px 5px;letter-spacing:.05em}.arc-best{font-size:9.5px;padding:1px 5px}}
+.lvmedal{position:relative;width:150px;height:150px;display:grid;place-items:center}
+.lvmedal .lvrays{left:50%;top:50%;margin:-260px 0 0 -260px}
+.lvmedal .lvstars{left:50%;top:50%}
+.lvmedal .lvbadge{position:absolute;inset:0;margin:auto}
+.lvcore h2{margin-top:56px!important}
 </style>
 </head>
 <body>
@@ -42005,6 +42044,24 @@ function lvFanfareOn(a,t0,dest){if(!bgmWaves||bgmWaves.ctx!==a)bgmWaves={ctx:a,p
   bgmNoise(a,drum,T(1.64),1.8,.3,'highpass',4500);
   // soft sparkle arpeggio at the end
   [[69,1.95],[72,2.05],[77,2.15],[81,2.25],[77,2.38],[81,2.5]].forEach(([n,t])=>bgmTone(a,spark,W.p125,bgmHz(n),T(t),.18,.25,.004));
+  // NEW 1: orchestral brass doubling the call an octave lower
+  [[48,0,.14],[53,.14,.14],[57,.28,.15],[60,.43,.2],[57,.64,.2],[60,.86,.33],[62,1.21,.2],[64,1.42,.21],[65,1.64,1.5]].forEach(([n,t,l])=>btBrass(a,harm,bgmHz(n),T(t),l,.16,l>1));
+  // NEW 2: brass chord stabs on the finale
+  [53,57,60,65].forEach(n=>btBrass(a,pad,bgmHz(n+12),T(1.64),1.4,.07,1));
+  // NEW 3: timpani hits and a roll under the drum crescendo
+  [[0,.8],[.86,.8],[1.64,1]].forEach(([t,v])=>btTimp(a,drum,bgmHz(41),T(t),v));
+  for(let i=0;i<14;i++)btTimp(a,drum,bgmHz(36),T(1.0+i*.045),.15+.35*(i/14));
+  // NEW 4: harp glissando sweeping into the finale
+  [53,57,60,65,69,72,77,81,84].forEach((n,i)=>xmPluck(a,spark,bgmHz(n),T(1.2+i*.045),.2,.9,'sine'));
+  // NEW 5: choir "aah" on the final chord
+  [65,69,72].forEach(n=>xmChoir(a,pad,bgmHz(n),T(1.64),1.8,.06));
+  // NEW 6: glockenspiel bells and descending chimes
+  [[89,1.66],[84,1.8],[81,1.95],[77,2.1]].forEach(([n,t])=>xmBell(a,spark,bgmHz(n),T(t),.6,.14));
+  [[84,2.7],[81,2.85],[77,3.0]].forEach(([n,t])=>xmBell(a,spark,bgmHz(n),T(t),.8,.08));
+  // NEW 7: sub-bass boom at the moment of level-up
+  {const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.setValueAtTime(90,T(1.64));o.frequency.exponentialRampToValueAtTime(38,T(2.4));g.gain.setValueAtTime(.9,T(1.64));g.gain.exponentialRampToValueAtTime(.001,T(2.6));o.connect(g);g.connect(bass);o.start(T(1.64));o.stop(T(2.65))}
+  // Christmas season: sleigh bells
+  if(xmasSeason())for(let i=0;i<16;i++)bgmNoise(a,drum,T(1.64+i*.11),.06,.12*(1-i/18),'highpass',8500);
   return out}
 function lvFanfare(){if(!S.sfx)return;const a=ac();if(!a)return;bgmStop();const out=lvFanfareOn(a,a.currentTime+.05,a.destination);out.gain.value=.09;
   setTimeout(()=>{try{out.disconnect()}catch(e){}musicSync()},3600)}
@@ -42013,7 +42070,7 @@ function levelUpFx(n){document.querySelector('.lvup')?.remove();const o=document
   let conf='';for(let i=0;i<70;i++){const l=Math.random()*100,d=Math.random()*.9,dur=2.2+Math.random()*1.6,c=cols[i%cols.length],w=6+Math.random()*7,r=Math.random()*360;
     conf+=`<i style="left:${l}%;background:${c};width:${w}px;height:${w*1.6}px;animation-delay:${d}s;animation-duration:${dur}s;transform:rotate(${r}deg)"></i>`}
   let stars='';for(let i=0;i<12;i++){stars+=`<b style="transform:rotate(${i*30}deg) translateY(-118px)">★</b>`}
-  o.innerHTML=`<div class="lvconf">${conf}</div><div class="lvcore"><div class="lvrays"></div><div class="lvstars">${stars}</div><div class="lvbadge"><small>LEVEL</small><span>${n}</span></div><h2>Level up!</h2><p>Tap to continue</p></div>`;
+  o.innerHTML=`<div class="lvconf">${conf}</div><div class="lvcore"><div class="lvmedal"><div class="lvrays"></div><div class="lvstars">${stars}</div><div class="lvbadge"><small>LEVEL</small><span>${n}</span></div></div><h2>Level up!</h2><p>Tap to continue</p></div>`;
   document.body.appendChild(o);lvFanfare();
   const close=()=>{o.classList.add('out');setTimeout(()=>o.remove(),350)};o.addEventListener('click',close);setTimeout(close,4200)}
 // ---------- game music: original uplifting chiptune, verse + chorus, 9 layers ----------
