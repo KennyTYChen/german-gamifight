@@ -41220,7 +41220,7 @@ async function cloudPull(){if(!sb||!sbUser)return;
   try{const {data,error}=await sb.from('progress').select('data').eq('id',sbUser.id).maybeSingle();if(error)throw error;
     const remote=data&&data.data;
     if(S.owner&&S.owner!==sbUser.id){S=remote?Object.assign(fresh(),remote):fresh()}
-    else if(remote&&((remote.updated||0)>(S.updated||0)||(!S.owner&&(remote.xp||0)>(S.xp||0)))){S=Object.assign(fresh(),remote)}
+    else if(remote&&((remote.xp||0)>(S.xp||0)||((remote.xp||0)===(S.xp||0)&&(remote.updated||0)>(S.updated||0)))){S=Object.assign(fresh(),remote)}
     S.owner=sbUser.id;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
     if(view.name!=='session')render();cloudPush()}catch(e){cloudMsg='Couldn’t load your saved progress. It will retry later.'}}
 function schedulePush(){if(!sb||!sbUser)return;clearTimeout(pushT);pushT=setTimeout(cloudPush,3000)}
