@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>German Gamifight</title>
-<link rel="icon" href="favicon.ico?v=10" sizes="48x48">
-<link rel="icon" type="image/svg+xml" href="favicon.svg?v=10">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=10">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=10">
+<link rel="icon" href="favicon.ico?v=11" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=11">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=11">
+<meta name="apple-mobile-web-app-title" content="Gamifight">
+<link rel="apple-touch-icon" sizes="180x180" href="gamifight-icon-180.png">
 <meta name="claude:search" content="German Gamifight is a gamified vocabulary trainer for German words from A1 to C2, chosen with the Goethe and telc exam word lists as reference, with English and Traditional Chinese meanings and an example sentence for every word. Learners work through lessons with a Leitner flashcard box and spaced repetition, see noun genders and plurals and full verb conjugation tables, and earn XP, streaks and badges. Includes der/die/das speed game, memory matching, plural, verb-form and gap-fill drills, and a searchable word list. Styled like German squared school paper and index cards.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
@@ -792,6 +793,29 @@ nav.tabs button[aria-current="page"]{box-shadow:inset 0 3px 0 var(--blue);backgr
 #splash .wm-s{margin-top:0}
 @media (max-width:420px){#splash .sp2{height:146px}}
 @media (max-width:360px){#splash .sp2{height:136px}}
+
+/* ===== arcade header + tab bar ===== */
+.lvl .n{background:radial-gradient(circle at 35% 30%,#FFF1B0 0,#FFC531 45%,#F29A12 100%);color:#1A1208;font-family:var(--display);font-weight:700;box-shadow:0 2px 0 var(--ink),inset 0 -2px 0 rgba(0,0,0,.18)}
+.xpbar{height:10px;border:2px solid var(--ink);border-radius:20px;background:var(--card);box-shadow:0 2px 0 var(--ink)}
+.xpbar i{border-radius:20px;background:repeating-linear-gradient(-45deg,rgba(255,255,255,.4) 0 5px,transparent 5px 10px),linear-gradient(90deg,#FFC531,#FF8A1F);background-size:14px 14px,100% 100%;animation:xpstripe 1.2s linear infinite}
+@keyframes xpstripe{to{background-position:14px 0,0 0}}
+.streak{font-family:var(--display);font-weight:700}
+.streak:not(.off){text-shadow:0 0 10px rgba(255,140,30,.45)}
+.goal{font-family:var(--display);font-weight:700}
+.goal svg circle:first-child{stroke:color-mix(in srgb,var(--ink) 14%,transparent)}
+.goal svg circle:last-child{stroke:#F2A900}
+.goal svg{filter:drop-shadow(0 1.5px 0 var(--ink))}
+.gear{box-shadow:0 3px 0 var(--ink);transition:transform .14s,box-shadow .14s}
+.gear:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+@media (hover:hover) and (pointer:fine){.gear:hover svg{transform:rotate(45deg)}.gear svg{transition:transform .35s ease}}
+/* tab bar */
+nav.tabs button[aria-current="page"]{box-shadow:none!important;background:none!important;color:var(--ink);font-weight:700}
+nav.tabs .tico{display:grid;place-items:center;width:44px;height:30px;margin:-4px 0;border-radius:11px;border:2px solid transparent;position:relative;transition:background-color .2s,border-color .2s,box-shadow .15s,transform .15s}
+nav.tabs button[aria-current="page"] .tico{background:linear-gradient(170deg,#FFE27A,#FFC531);border-color:var(--ink);box-shadow:0 2px 0 var(--ink);color:#1A1208}
+nav.tabs button:active .tico{transform:translateY(2px);box-shadow:none}
+@media (hover:hover) and (pointer:fine){nav.tabs button:not([aria-current="page"]):hover .tico{background:color-mix(in srgb,var(--ink) 7%,transparent)}}
+.tbadge{border:2px solid var(--card);box-shadow:0 2px 0 var(--ink);font-family:var(--display);font-weight:700;top:-9px;left:calc(100% - 14px)}
+@media (prefers-reduced-motion:reduce){.xpbar i{animation:none}}
 </style>
 </head>
 <body>
